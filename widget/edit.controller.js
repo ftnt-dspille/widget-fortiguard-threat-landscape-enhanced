@@ -7,11 +7,11 @@ Copyright end */
 (function () {
     angular
         .module('cybersponse')
-        .controller('editFortiGuardThreatLandscape104DevCtrl', editFortiGuardThreatLandscape104DevCtrl);
+        .controller('editFortiGuardThreatLandscapeEnhanced201DevCtrl', editFortiGuardThreatLandscapeEnhanced201DevCtrl);
 
-    editFortiGuardThreatLandscape104DevCtrl.$inject = ['$scope', '$uibModalInstance', 'config'];
+    editFortiGuardThreatLandscapeEnhanced201DevCtrl.$inject = ['$scope', '$uibModalInstance', 'config'];
 
-    function editFortiGuardThreatLandscape104DevCtrl($scope, $uibModalInstance, config) {
+    function editFortiGuardThreatLandscapeEnhanced201DevCtrl($scope, $uibModalInstance, config) {
         $scope.cancel = cancel;
         $scope.save = save;
         // An array, not an object: ng-options sorts object keys alphabetically,

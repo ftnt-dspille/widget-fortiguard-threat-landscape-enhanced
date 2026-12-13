@@ -5,7 +5,7 @@
 // metadata lookup is cached: N calls make ONE lookup, and a failed lookup is
 // retried by the next call.
 //
-//   make test-unit WIDGET=fortiGuardThreatLandscape
+//   make test-unit WIDGET=fortiGuardThreatLandscapeEnhanced
 
 global.jasmine = global.jasmine || {};
 require("angular");
@@ -36,7 +36,7 @@ beforeEach(() => {
 afterEach(() => jest.restoreAllMocks());
 
 function run(setLookup, cb) {
-  ngInject(["threatLandscapeViewService", "$rootScope", "$q", (svc, $rs, $q) => {
+  ngInject(["fortiGuardThreatLandscapeEnhancedService", "$rootScope", "$q", (svc, $rs, $q) => {
     resourceGets.mockImplementation(() => setLookup($q));
     let err = null;
     svc.execute("act", { a: 1 }).catch((e) => { err = e; });
@@ -115,7 +115,7 @@ test("a failed metadata lookup is retried by the next call", () => {
 });
 
 test("stats() and logtime() read the feed envelope", () => {
-  ngInject(["threatLandscapeViewService", (svc) => {
+  ngInject(["fortiGuardThreatLandscapeEnhancedService", (svc) => {
     const res = { data: [{ Logtime: "2026-11-19 00:44", Stats: [{ Count: 5, Name: "x" }] }] };
     expect(svc.stats(res)).toEqual([{ Count: 5, Name: "x" }]);
     expect(svc.logtime(res)).toBe("2026-11-19 00:44");

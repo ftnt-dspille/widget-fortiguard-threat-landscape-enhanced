@@ -6,7 +6,7 @@
 // category breakdown, ranked threats/lists with junk labels filtered, the
 // outbreak strip, stale-response protection, failure surfacing and demo mode.
 //
-//   make test-unit WIDGET=fortiGuardThreatLandscape
+//   make test-unit WIDGET=fortiGuardThreatLandscapeEnhanced
 
 global.jasmine = global.jasmine || {};
 require("angular");
@@ -16,7 +16,7 @@ angular.module("cybersponse", []); // eslint-disable-line no-undef
 require("../widget/widgetAssets/js/threatLandscapeView.service.js");
 require("../widget/view.controller.js");
 
-const CTRL_NAME = "fortiGuardThreatLandscape104DevCtrl";
+const CTRL_NAME = "fortiGuardThreatLandscapeEnhanced201DevCtrl";
 const ngModule = window.angular.mock.module; // eslint-disable-line no-undef
 const ngInject = window.angular.mock.inject; // eslint-disable-line no-undef
 

@@ -5,7 +5,7 @@
 // un-stubbed proxy call. Assertions are on DOM and text, never computed
 // colors.
 //
-//   make test-e2e-spec WIDGET=fortiGuardThreatLandscape
+//   make test-e2e-spec WIDGET=fortiGuardThreatLandscapeEnhanced
 
 const { test, expect } = require('../../../../fortisoar-widget-harness/tests/e2e/_fixtures');
 const { mountWidget } = require('../../../../fortisoar-widget-harness/tests/e2e/_widgetHarness');
@@ -108,11 +108,11 @@ async function installRoutes(page, over) {
   });
 }
 
-test.describe('fortiGuardThreatLandscape -- reworked view', () => {
+test.describe('fortiGuardThreatLandscapeEnhanced -- reworked view', () => {
 
   test('renders the five activity cards, kill chain, ranked lists and outbreaks', async ({ page }) => {
     await installRoutes(page);
-    const w = await mountWidget(page, 'fortiGuardThreatLandscape', {
+    const w = await mountWidget(page, 'fortiGuardThreatLandscapeEnhanced', {
       config: { title: 'Landscape E2E', time_windows: 7 },
     });
 
@@ -145,7 +145,7 @@ test.describe('fortiGuardThreatLandscape -- reworked view', () => {
 
   test('a threat row opens the encyclopedia drill-down', async ({ page }) => {
     await installRoutes(page);
-    const w = await mountWidget(page, 'fortiGuardThreatLandscape', {
+    const w = await mountWidget(page, 'fortiGuardThreatLandscapeEnhanced', {
       config: { title: 'Landscape E2E', time_windows: 7 },
     });
     await expect(page.locator('[data-testid=tlv-threat-row]').first()).toBeVisible();
@@ -162,7 +162,7 @@ test.describe('fortiGuardThreatLandscape -- reworked view', () => {
 
   test('clicking a country filters the view and offers the clear button', async ({ page }) => {
     await installRoutes(page);
-    const w = await mountWidget(page, 'fortiGuardThreatLandscape', {
+    const w = await mountWidget(page, 'fortiGuardThreatLandscapeEnhanced', {
       config: { title: 'Landscape E2E', time_windows: 7 },
     });
     await expect(page.locator('[data-testid=tlv-country-row]').first()).toBeVisible();
@@ -182,7 +182,7 @@ test.describe('fortiGuardThreatLandscape -- reworked view', () => {
     await installRoutes(page, {
       metadata: (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ data: [] }) }),
     });
-    const w = await mountWidget(page, 'fortiGuardThreatLandscape', {
+    const w = await mountWidget(page, 'fortiGuardThreatLandscapeEnhanced', {
       config: { title: 'Landscape E2E', time_windows: 7 },
     });
 
@@ -203,7 +203,7 @@ test.describe('fortiGuardThreatLandscape -- reworked view', () => {
       integrationCalls.push(route.request().url());
       return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' });
     });
-    const w = await mountWidget(page, 'fortiGuardThreatLandscape', {
+    const w = await mountWidget(page, 'fortiGuardThreatLandscapeEnhanced', {
       config: { title: 'Landscape E2E', demoMode: true, demoIntensity: 50 },
     });
 

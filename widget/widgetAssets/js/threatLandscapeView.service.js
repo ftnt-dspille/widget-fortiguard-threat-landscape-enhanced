@@ -8,11 +8,11 @@
 (function() {
   angular
     .module('cybersponse')
-    .factory('threatLandscapeViewService', threatLandscapeViewService);
+    .factory('fortiGuardThreatLandscapeEnhancedService', fortiGuardThreatLandscapeEnhancedService);
 
-  threatLandscapeViewService.$inject = ['API', 'toaster', '$resource', 'connectorService', '$q'];
+  fortiGuardThreatLandscapeEnhancedService.$inject = ['API', 'toaster', '$resource', 'connectorService', '$q'];
 
-  function threatLandscapeViewService(API, toaster, $resource, connectorService, $q) {
+  function fortiGuardThreatLandscapeEnhancedService(API, toaster, $resource, connectorService, $q) {
     var CONNECTOR = 'fortinet-fortiguard-threat-intelligence';
     var metaPromise = null;
 
@@ -48,7 +48,7 @@
         return connectorService.executeConnectorAction(CONNECTOR, m.version, connector_action, m.configId, payload);
       })
       .catch(function (error) {
-        console.error('[fortiGuardThreatLandscape] request failed:', error);
+        console.error('[fortiGuardThreatLandscapeEnhanced] request failed:', error);
         if (!(error && error.notified)) {
           var reason = error && (error.message || (error.data && (error.data.message || error.data.error)));
           toaster.error({ body: 'The ' + CONNECTOR + ' request failed' + (reason ? ': ' + reason : '.') });

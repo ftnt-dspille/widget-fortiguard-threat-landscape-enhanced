@@ -1,23 +1,23 @@
 {
-  "name": "fortiGuardThreatLandscape",
-  "title": "FortiGuard Threat Landscape",
-  "subTitle": "Overview of intrusion, malware, and botnet activity",
-  "version": "1.0.4",
-  "published_date": 1770612368,
-  "releaseNotes": "unavailable",
-  "metadata": {
-    "description": "Provides a high-level overview of detected malicious activities across key threat categories.",
-    "pages": [
-      "Dashboard",
-      "Reports",
-      "Listing"
-    ],
-    "certified": "Yes",
-    "publisher": "Fortinet",
-    "compatibility": [
-      "7.6.0"
-    ],
-    "help_online": "https://github.com/fortinet-fortisoar/widget-fortiguard-threat-landscape/blob/release/1.0.0/README.md"
-  },
-  "development": true
+    "name": "fortiGuardThreatLandscapeEnhanced",
+    "title": "FortiGuard Threat Landscape (Enhanced)",
+    "subTitle": "Overview of intrusion, malware, and botnet activity",
+    "version": "2.0.1",
+    "published_date": 1770612368,
+    "releaseNotes": "2.0.1: own identity. Title is now \"FortiGuard Threat Landscape (Enhanced)\" and the controller, edit controller and shared service carry the 201 names (the service was registered as threatLandscapeViewService, the same name the certified 1.0.2 widget registers in the shared cybersponse module). No behaviour change; 2.0.0 installs upgrade in place.",
+    "metadata": {
+        "description": "Provides a high-level overview of detected malicious activities across key threat categories.",
+        "pages": [
+            "Dashboard",
+            "Reports",
+            "Listing"
+        ],
+        "certified": "No",
+        "publisher": "ftnt-dspille",
+        "compatibility": [
+            "7.6.0"
+        ],
+        "help_online": ""
+    },
+    "development": true
 }
